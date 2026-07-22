@@ -16,11 +16,43 @@
     body {
       min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
       background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
       font-family: 'Poppins', sans-serif;
-      overflow: hidden;
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #fff;
+      text-shadow: 0 0 20px rgba(247, 37, 133, 0.6);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
 
     .container {
@@ -41,7 +73,7 @@
       letter-spacing: -2px;
     }
 
-    p {
+    .subtitle {
       font-size: clamp(1rem, 3vw, 1.5rem);
       color: rgba(255, 255, 255, 0.6);
       font-weight: 300;
@@ -51,13 +83,14 @@
     }
 
     .glow {
-      position: absolute;
+      position: fixed;
       width: 300px;
       height: 300px;
       border-radius: 50%;
       filter: blur(120px);
       opacity: 0.4;
       animation: float 6s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .glow.pink {
@@ -86,11 +119,18 @@
   </style>
 </head>
 <body>
-  <div class="glow pink"></div>
-  <div class="glow blue"></div>
-  <div class="container">
-    <h1>Hello World</h1>
-    <p>Welcome to my website</p>
-  </div>
+  <nav>
+    <a href="hello.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <main>
+    <div class="glow pink"></div>
+    <div class="glow blue"></div>
+    <div class="container">
+      <h1>Hello World</h1>
+      <p class="subtitle">Welcome to my website</p>
+    </div>
+  </main>
 </body>
 </html>
